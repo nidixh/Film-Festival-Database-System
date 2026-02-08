@@ -1,0 +1,89 @@
+<%- include('../partials/header', { title }) %>
+
+    <h2>Films Explorer</h2>
+
+    <form class="filters" method="get" action="">
+        <label>
+            Search title:
+            <input name="q" value="<%= q %>" />
+        </label>
+
+        <label>
+            Sort:
+            <select name="sort">
+                <option value="film_id" <%=sort==='film_id' ?'selected':'' %>>film_id</option>
+                <option value="title_va" <%=sort==='title_va' ?'selected':'' %>>title_va</option>
+                <option value="year_production" <%=sort==='year_production' ?'selected':'' %>>year_production</option>
+                <option value="duration_minutes" <%=sort==='duration_minutes' ?'selected':'' %>>duration_minutes
+                </option>
+            </select>
+        </label>
+
+        <label>
+            Dir:
+            <select name="dir">
+                <option value="asc" <%=dir==='asc' ?'selected':'' %>>asc</option>
+                <option value="desc" <%=dir==='desc' ?'selected':'' %>>desc</option>
+            </select>
+        </label>
+
+        <label>
+            Page size:
+            <select name="pageSize">
+                <% [5,10,20,30].forEach(n=> { %>
+                    <option value="<%= n %>" <%=pageSize===n?'selected':'' %>><%= n %>
+                    </option>
+                    <% }) %>
+            </select>
+        </label>
+
+        <button type="submit">Apply</button>
+    </form>
+
+    <p class="muted">Total films: <%= total %>
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>film_id</th>
+                    <th>title</th>
+                    <th>year</th>
+                    <th>duration</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% rows.forEach(r=> { %>
+                    <tr>
+                        <td><a href="<%= url(`films/${r.film_id}`) %>">
+                                <%= r.film_id %>
+                            </a></td>
+                        <td>
+                            <%= r.title_va %>
+                        </td>
+                        <td>
+                            <%= r.year_production %>
+                        </td>
+                        <td>
+                            <%= r.duration_minutes %>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pager">
+        <% if (page> 1) { %>
+            <a
+                href="?q=<%= encodeURIComponent(q) %>&sort=<%= sort %>&dir=<%= dir %>&pageSize=<%= pageSize %>&page=<%= page-1 %>">Prev</a>
+            <% } %>
+                <span>Page <%= page %> / <%= pages %></span>
+                <% if (page < pages) { %>
+                    <a
+                        href="?q=<%= encodeURIComponent(q) %>&sort=<%= sort %>&dir=<%= dir %>&pageSize=<%= pageSize %>&page=<%= page+1 %>">Next</a>
+                    <% } %>
+    </div>
+
+    <%- include('../partials/footer') %>

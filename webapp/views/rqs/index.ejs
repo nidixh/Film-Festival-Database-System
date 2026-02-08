@@ -1,0 +1,20 @@
+<%- include('../partials/header', { title }) %>
+
+    <h2>Research Questions (RQ1–RQ10)</h2>
+
+    <div class="grid">
+        <% rqs.forEach(r=> {
+            const href = (r.id === 6) ? url(`rqs/${r.id}?year=2021`) : url(`rqs/${r.id}`);
+            %>
+            <a class="tile" href="<%= href %>">
+                <h3>
+                    <%= r.title %>
+                </h3>
+                <p>
+                    <%= r.description %>
+                </p>
+            </a>
+            <% }) %>
+    </div>
+
+    <%- include('../partials/footer') %>

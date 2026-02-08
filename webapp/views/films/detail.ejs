@@ -1,0 +1,75 @@
+<%- include('../partials/header', { title }) %>
+
+    <h2>Film Detail</h2>
+
+    <section class="card">
+        <h3>
+            <%= film.title_va %> (ID <%= film.film_id %>)
+        </h3>
+        <p class="muted">Year: <%= film.year_production %> • Duration: <%= film.duration_minutes %> mins</p>
+    </section>
+
+    <section class="grid2">
+        <div class="card">
+            <h3>Countries</h3>
+            <% if (countries.length===0) { %>
+                <p class="muted">None</p>
+                <% } %>
+                    <ul>
+                        <% countries.forEach(c=> { %><li>
+                                <%= c.country_name %>
+                            </li>
+                            <% }) %>
+                    </ul>
+        </div>
+
+        <div class="card">
+            <h3>Genres</h3>
+            <% if (genres.length===0) { %>
+                <p class="muted">None</p>
+                <% } %>
+                    <ul>
+                        <% genres.forEach(g=> { %><li>
+                                <%= g.genre_name %>
+                            </li>
+                            <% }) %>
+                    </ul>
+        </div>
+
+        <div class="card">
+            <h3>Languages</h3>
+            <% if (languages.length===0) { %>
+                <p class="muted">None</p>
+                <% } %>
+                    <ul>
+                        <% languages.forEach(l=> { %><li>
+                                <%= l.language_name %>
+                            </li>
+                            <% }) %>
+                    </ul>
+        </div>
+
+        <div class="card">
+            <h3>Role counts</h3>
+            <%- include('../partials/table', { rows: roleCounts }) %>
+        </div>
+    </section>
+
+    <section class="card">
+        <h3>Festival screenings</h3>
+        <% if (screenings.length===0) { %>
+            <p class="muted">No screenings found.</p>
+            <% } else { %>
+                <ul>
+                    <% screenings.forEach(s=> { %>
+                        <li>
+                            <a href="<%= url(`editions/${s.event_id}`) %>">
+                                <%= s.festival_name %> (<%= s.year_event %>)
+                            </a>
+                        </li>
+                        <% }) %>
+                </ul>
+                <% } %>
+    </section>
+
+    <%- include('../partials/footer') %>

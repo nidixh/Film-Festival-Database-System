@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+        <%= title %>
+    </title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="<%= url('styles.css') %>">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">📽️</span> Fest<span class="brand-highlight">Dash</span>
+            </div>
+            <nav class="nav">
+                <a href="<%= url('') %>">Dashboard</a>
+                <a href="<%= url('films') %>">Films Library</a>
+                <a href="<%= url('editions') %>">Festival Editions</a>
+                <a href="<%= url('rqs') %>">Analytics (RQs)</a>
+            </nav>
+        </aside>
+
+        <div class="main-content">
+            <header class="top-bar">
+                <h1 class="page-title">
+                    <%= title %>
+                </h1>
+            </header>
+
+            <main class="wrap">

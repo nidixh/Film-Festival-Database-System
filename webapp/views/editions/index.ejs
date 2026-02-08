@@ -1,0 +1,71 @@
+<%- include('../partials/header', { title }) %>
+
+    <h2>Festival Editions Explorer</h2>
+
+    <form class="filters" method="get" action="">
+        <label>
+            Year:
+            <input name="year" value="<%= year %>" />
+        </label>
+
+        <label>
+            Festival name contains:
+            <input name="festival" value="<%= festival %>" />
+        </label>
+
+        <label>
+            Page size:
+            <select name="pageSize">
+                <% [5,10,20,30].forEach(n=> { %>
+                    <option value="<%= n %>" <%=pageSize===n?'selected':'' %>><%= n %>
+                    </option>
+                    <% }) %>
+            </select>
+        </label>
+
+        <button type="submit">Apply</button>
+    </form>
+
+    <p class="muted">Total editions: <%= total %>
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>event_id</th>
+                    <th>festival</th>
+                    <th>year</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% rows.forEach(r=> { %>
+                    <tr>
+                        <td><a href="<%= url(`editions/${r.event_id}`) %>">
+                                <%= r.event_id %>
+                            </a></td>
+                        <td>
+                            <%= r.festival_name %>
+                        </td>
+                        <td>
+                            <%= r.year_event %>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pager">
+        <% if (page> 1) { %>
+            <a
+                href="?year=<%= encodeURIComponent(year) %>&festival=<%= encodeURIComponent(festival) %>&pageSize=<%= pageSize %>&page=<%= page-1 %>">Prev</a>
+            <% } %>
+                <span>Page <%= page %> / <%= pages %></span>
+                <% if (page < pages) { %>
+                    <a
+                        href="?year=<%= encodeURIComponent(year) %>&festival=<%= encodeURIComponent(festival) %>&pageSize=<%= pageSize %>&page=<%= page+1 %>">Next</a>
+                    <% } %>
+    </div>
+
+    <%- include('../partials/footer') %>

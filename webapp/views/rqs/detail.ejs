@@ -1,0 +1,45 @@
+<%- include('../partials/header', { title }) %>
+
+    <div class="card">
+        <h2>
+            <%= rq.title %>
+        </h2>
+        <p class="muted">
+            <%= rq.description %>
+        </p>
+
+        <% if (rq.id===6) { %>
+            <form class="filters" method="get" action="">
+                <label>
+                    Year (RQ6 runs per-year to avoid timeouts):
+                    <select name="year">
+                        <% for (let y=2009; y <=2021; y++) { %>
+                            <option value="<%= y %>" <%=(meta && meta.year===y) ? 'selected' : '' %>><%= y %>
+                            </option>
+                            <% } %>
+                    </select>
+                </label>
+                <button type="submit">Run</button>
+            </form>
+            <% } %>
+    </div>
+
+    <div class="card">
+        <h3>Visual Analysis</h3>
+        <div class="chart-container">
+            <canvas id="rqChart"></canvas>
+        </div>
+
+        <div id="rqChartPayload" data-rq-id="<%= rq.id %>"
+            data-meta="<%- encodeURIComponent(JSON.stringify(meta || {})) %>"
+            data-rows="<%- encodeURIComponent(JSON.stringify(rows || [])) %>"></div>
+    </div>
+
+    <div class="card">
+        <h3>Results Table</h3>
+        <%- include('../partials/table', { rows }) %>
+    </div>
+
+    <script src="<%= url('rqCharts.js') %>" defer></script>
+
+    <%- include('../partials/footer') %>

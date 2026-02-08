@@ -1,0 +1,28 @@
+<%- include('partials/header', { title }) %>
+
+    <section class="card">
+        <h2>What this is</h2>
+        <p>
+            A simple Node/Express web app that queries a MySQL database built from the film-festival dataset.
+            Use the navigation to browse films/editions and run the RQ queries.
+        </p>
+    </section>
+
+    <section class="grid">
+        <a class="tile" href="<%= url('films') %>">
+            <h3>Films Explorer</h3>
+            <p>Search, sort, browse, then click into a film to see its relationships.</p>
+        </a>
+
+        <a class="tile" href="<%= url('editions') %>">
+            <h3>Festival Editions</h3>
+            <p>Browse festival editions, then view which films appeared in each edition.</p>
+        </a>
+
+        <a class="tile" href="<%= url('rqs') %>">
+            <h3>Research Questions</h3>
+            <p>Run RQ1–RQ10 queries and view results as tables.</p>
+        </a>
+    </section>
+
+    <%- include('partials/footer') %>

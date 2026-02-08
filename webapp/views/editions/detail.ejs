@@ -1,0 +1,31 @@
+<%- include('../partials/header', { title }) %>
+
+    <h2>Edition Detail</h2>
+
+    <section class="card">
+        <h3>
+            <%= edition.festival_name %> — <%= edition.year_event %>
+        </h3>
+        <p class="muted">event_id: <%= edition.event_id %>
+        </p>
+    </section>
+
+    <section class="card">
+        <h3>Films in this edition</h3>
+        <% if (films.length===0) { %>
+            <p class="muted">No films found for this edition.</p>
+            <% } else { %>
+                <ul>
+                    <% films.forEach(f=> { %>
+                        <li>
+                            <a href="<%= url(`films/${f.film_id}`) %>">
+                                <%= f.title_va %>
+                            </a>
+                            <span class="muted">( <%= f.year_production %> )</span>
+                        </li>
+                        <% }) %>
+                </ul>
+                <% } %>
+    </section>
+
+    <%- include('../partials/footer') %>
